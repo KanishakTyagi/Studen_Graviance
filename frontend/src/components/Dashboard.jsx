@@ -19,7 +19,8 @@ const Dashboard = () => {
   const fetchGrievances = async () => {
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get('http://localhost:5000/api/grievances', {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+      const res = await axios.get(`${API_URL}/grievances`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setGrievances(res.data);
@@ -42,11 +43,12 @@ const Dashboard = () => {
     const config = { headers: { Authorization: `Bearer ${token}` } };
 
     try {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
       if (editingId) {
-        await axios.put(`http://localhost:5000/api/grievances/${editingId}`, formData, config);
+        await axios.put(`${API_URL}/grievances/${editingId}`, formData, config);
         setEditingId(null);
       } else {
-        await axios.post('http://localhost:5000/api/grievances', formData, config);
+        await axios.post(`${API_URL}/grievances`, formData, config);
       }
       setFormData({ title: '', description: '', category: 'Academic' });
       fetchGrievances();
@@ -68,7 +70,8 @@ const Dashboard = () => {
     if (window.confirm('Are you sure you want to delete this grievance?')) {
       try {
         const token = localStorage.getItem('token');
-        await axios.delete(`http://localhost:5000/api/grievances/${id}`, {
+        const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+        await axios.delete(`${API_URL}/grievances/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         fetchGrievances();
@@ -82,7 +85,8 @@ const Dashboard = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.get(`http://localhost:5000/api/grievances/search?title=${search}`, {
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+      const res = await axios.get(`${API_URL}/grievances/search?title=${search}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setGrievances(res.data);
