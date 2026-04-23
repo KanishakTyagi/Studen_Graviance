@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
-  const [grievances, setGrievances] = sizes => useState([]);
+  const [grievances, setGrievances] = useState([]);
   const [formData, setFormData] = useState({
     title: '',
     description: '',
